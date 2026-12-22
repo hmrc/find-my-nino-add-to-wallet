@@ -16,9 +16,7 @@
 
 package config
 
-import models.admin._
 import play.api.Logging
-import uk.gov.hmrc.mongoFeatureToggles.model.FeatureFlagNamesLibrary
 import util.CertificatesCheck
 
 import java.time.Instant
@@ -30,8 +28,6 @@ import scala.concurrent.ExecutionContext
 @Singleton
 class ApplicationStartUp @Inject() (certificatesCheck: CertificatesCheck)(implicit ec: ExecutionContext)
     extends Logging {
-  FeatureFlagNamesLibrary.addFlags(AllFeatureFlags.list)
-
   certificatesCheck.getPrivateCertificateDetails.map { certs =>
     if (certs._1.before(Date.from(Instant.now().plus(60, DAYS)))) {
       logger.error(

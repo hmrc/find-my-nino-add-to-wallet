@@ -29,7 +29,7 @@ import play.api.test.FakeRequest
 import repositories.cache.FMNSessionCacheRepository
 import services.SensitiveFormatService
 import uk.gov.hmrc.auth.core.retrieve.Credentials
-import uk.gov.hmrc.domain.{Generator, Nino}
+import uk.gov.hmrc.domain.{Nino, NinoGenerator}
 import uk.gov.hmrc.http.{HeaderCarrier, SessionId, UpstreamErrorResponse}
 import util.{SpecBase, WireMockHelper}
 
@@ -55,7 +55,7 @@ class CachingIndividualDetailsConnectorSpec extends SpecBase with WireMockHelper
     )
     .build()
 
-  private val nino                = Nino(new Generator(new Random()).nextNino.nino).nino
+  private val nino                = Nino(NinoGenerator(new Random()).nextNino.nino).nino
   private val credentials         = Credentials("providerId", "providerType")
   private val resolveMerge        = ""
   private val jsonResult: JsValue = Json.obj("person" -> "test")

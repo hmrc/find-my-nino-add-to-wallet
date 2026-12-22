@@ -18,7 +18,7 @@ package helper
 
 import play.api.libs.json.{JsArray, JsObject, Json}
 import transformations.IndividualDetails.{AddressTypeCorrespondance, AddressTypeResidential, NameTypeKnownAs, NameTypeReal}
-import uk.gov.hmrc.domain.Generator
+import uk.gov.hmrc.domain.NinoGenerator
 
 trait ApiPayloadHelper {
 
@@ -77,7 +77,7 @@ trait ApiPayloadHelper {
     ++ postcode.fold(Json.obj())(a => Json.obj("addressPostcode" -> a))
 
   protected val (generatedNinoWithoutSuffix, generatedNinoSuffix) = {
-    val generatedNino: String = new Generator().nextNino.nino
+    val generatedNino: String = NinoGenerator().nextNino.nino
     (generatedNino.take(8), generatedNino.takeRight(1))
   }
 
