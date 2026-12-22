@@ -19,7 +19,7 @@ package repositories.cache
 import org.scalatest.concurrent.PatienceConfiguration.Timeout
 import org.scalatest.concurrent.IntegrationPatience
 import org.scalatest.time.{Milliseconds, Span}
-import uk.gov.hmrc.domain.{Generator, Nino}
+import uk.gov.hmrc.domain.{Nino, NinoGenerator}
 import uk.gov.hmrc.mongo.cache.DataKey
 import util.SpecBase
 
@@ -30,7 +30,7 @@ class SessionCacheRepositorySpec extends SpecBase with IntegrationPatience {
 
   private lazy val repository: FMNSessionCacheRepository = inject[FMNSessionCacheRepository]
 
-  private def randomNino(): Nino = Nino(new Generator(new Random()).nextNino.nino)
+  private def randomNino(): Nino = Nino(NinoGenerator(new Random()).nextNino.nino)
 
   private def randomDataKey(prefix: String): DataKey[String] = DataKey[String](s"$prefix-${UUID.randomUUID()}")
 

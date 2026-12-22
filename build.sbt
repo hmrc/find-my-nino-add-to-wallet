@@ -7,6 +7,8 @@ ThisBuild / majorVersion := 1
 ThisBuild / scalaVersion := "3.3.7"
 ThisBuild / scalafmtOnCompile := true
 
+ThisBuild / excludeDependencies += ExclusionRule("com.rabbitmq", "amqp-client")
+
 addCommandAlias("report", ";clean; coverage; test; it/test; coverageReport")
 
 lazy val microservice = Project(appName, file("."))
